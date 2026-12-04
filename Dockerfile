@@ -13,12 +13,7 @@ COPY dya_offline.html ./
 
 # チーム編集ツール (/editor) の素材。proxy.js が serveEditor で読み込んで inline 配信。
 # default_teams.json は editor の初期 252 選手データとして埋め込まれる。
-COPY team_editor/static/index.html  team_editor/static/index.html
-COPY team_editor/static/editor.css  team_editor/static/editor.css
-COPY team_editor/static/editor.js   team_editor/static/editor.js
-COPY team_editor/default_teams.json team_editor/default_teams.json
 
-ENV NODE_ENV=production
 ENV PORT=8080
 EXPOSE 8080
 
