@@ -155,7 +155,7 @@ patch('BEST cheat: override pitch_opr_flg3_cnt2 in pitch_dc (cheat)',
 // されるため、能力値そのものは送らない。「相手から見ると強い打球を打たれただけ」になる。
 patch('long-hit boost: +1 long/+1 hit when prm_pw>=7 (cheat)',
   'switch (bt_pd[inning_tb][djn[inning_tb]][17]){case 0:prm_pw++;prm_ht++;break;case 1:prm_ht++;break;case 2:break;case 3:prm_ht--;break;case 4:prm_pw--;prm_ht--;break;default:};',
-  'switch (bt_pd[inning_tb][djn[inning_tb]][17]){case 0:prm_pw++;prm_ht++;break;case 1:prm_ht++;break;case 2:break;case 3:prm_ht--;break;case 4:prm_pw--;prm_ht--;break;default:};if(window.__cheat_enabled&&opr_mode==1&&prm_pw>=7){prm_pw++;prm_ht++};');
+  'switch (bt_pd[inning_tb][djn[inning_tb]][17]){case 0:prm_pw++;prm_ht++;break;case 1:prm_ht++;break;case 2:break;case 3:prm_ht--;break;case 4:prm_pw--;prm_ht--;break;default:};');
 
 // CPU 対戦の来球プレビュー HUD: CPU 投球 (is_online==0 path) で pitch_cpu/pitch_dec が呼ばれた
 // 直後にフック。プレイヤーがバッター時 (opr_mode==1) のみ HUD 表示。
