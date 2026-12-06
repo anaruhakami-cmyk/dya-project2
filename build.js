@@ -117,7 +117,7 @@ patch('drop domain guard #6 (preroll/da_go(0))',
 // 直感の逆なので過去に「3/4 を割り当てて絶好調にしたつもりが絶不調を量産」のバグを起こした。
 patch('force fixed condition: 1-3 koucho/zekkochou per team (cheat)',
   'total_condition="";var set_condition=0;var set_condition_i_test=0;for(var i=0;i<12*21;i++){set_condition=Math.floor(Math.random()*5);if(Math.random()>.4 || set_condition_i_test>16 || set_condition_i_test==8){set_condition=2};if(set_condition==0 && Math.random()>.6){set_condition=1};total_condition+=set_condition+"";set_condition_i_test++;if(set_condition_i_test>20){set_condition_i_test=0}};',
-  'total_condition="";if(window.__cheat_enabled){for(var __t=0;__t<12;__t++){var __tc=[];for(var __p=0;__p<21;__p++){__tc.push("2")};var __n=1+Math.floor(Math.random()*3);var __pk={};while(Object.keys(__pk).length<__n){var __pi=Math.floor(Math.random()*21);if(!__pk[__pi]){__pk[__pi]=1;__tc[__pi]=(Math.random()<0.5?"0":"1")}}total_condition+=__tc.join("")}}else{var set_condition=0;var set_condition_i_test=0;for(var i=0;i<12*21;i++){set_condition=Math.floor(Math.random()*5);if(Math.random()>.4 || set_condition_i_test>16 || set_condition_i_test==8){set_condition=2};if(set_condition==0 && Math.random()>.6){set_condition=1};total_condition+=set_condition+"";set_condition_i_test++;if(set_condition_i_test>20){set_condition_i_test=0}}};');
+  'total_condition="";if(window.__cheat_enabled){for(var __t=0;__t<12;__t++){var __tc=[];for(var __p=0;__p<21;__p++){__tc.push("2")};var __n=1+Math.floor(Math.random()*3);var __pk={};while(Object.keys(__pk).length<__n){var __pi=Math.floor(Math.random()*21);if(!__pk[__pi]&&__pi!=8&&!(__pi>=17&&__pi<=19)){__pk[__pi]=1;__tc[__pi]=(Math.random()<0.5?"0":"1")}}total_condition+=__tc.join("")}}else{var set_condition=0;var set_condition_i_test=0;for(var i=0;i<12*21;i++){set_condition=Math.floor(Math.random()*5);if(Math.random()>.4 || set_condition_i_test>16 || set_condition_i_test==8){set_condition=2};if(set_condition==0 && Math.random()>.6){set_condition=1};total_condition+=set_condition+"";set_condition_i_test++;if(set_condition_i_test>20){set_condition_i_test=0}}};');
 
 // 試合開始時に HR チート使用フラグをリセット（1 試合 1 回）
 patch('reset HR cheat usage on match_start (cheat)',
@@ -567,7 +567,7 @@ const CHEAT_UI_BOOTSTRAP = `
     minWidth: '120px',
     minHeight: '44px',
   });
-  document.body.appendChild(hrBtn);
+  /* HRボタン廃止: 画面に追加しない */
 
   // 球種名は window.disp_type をそのまま使う（dya.js の strike zone 表示と同じ）。
   // 矢印は pitch_result_sv_x / pitch_result_sv_y（変化球 break 込みの実着弾点）から算出。
