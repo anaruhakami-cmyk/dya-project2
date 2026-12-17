@@ -735,8 +735,15 @@ const CHEAT_UI_BOOTSTRAP = `
       var arrow = pitchArrow(px, py, window.__cheat.X_FLIP);
       var sb = judgeSB(px, py);
       var sbColor = (sb === 'S') ? '#ff5560' : '#6ec0ff';
+      var __pwv = +window.pitch_pw;
+      var __pwLabel = '', __pwColor = '#b8b8b8';
+      if(!isNaN(__pwv)){
+        if(__pwv >= 0.995){ __pwLabel = 'BEST'; __pwColor = '#ff9a1f'; }
+        else if(__pwv >= 0.955){ __pwLabel = 'GOOD'; __pwColor = '#7dff8a'; }
+        else { __pwLabel = '溜めなし'; __pwColor = '#b8b8b8'; }
+      }
       hud.innerHTML = '<span style="color:'+sbColor+';font-size:1.15em">[' + sb + ']</span> '
-                    + name + ' ' + arrow + ' ' + sp + 'km/h';
+                    + name + (__pwLabel ? ' <span style="color:'+__pwColor+'">' + __pwLabel + '</span>' : '') + ' ' + arrow + ' ' + sp + 'km/h';
       hud.style.opacity = '1';
       showBallIndicator(px, py);
       startCountdownBar();
